@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI-Powered Interior Design Try-On</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>🪑 AI-Powered Budget-Friendly Interior Design Try-On</h1>
+
+  <form id="uploadForm" enctype="multipart/form-data">
+    <label>Upload Room Image:</label>
+    <input type="file" name="roomImage" required><br>
+
+    <label>Enter Budget (₹):</label>
+    <input type="number" name="budget" required><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="preview">
+    <img id="roomImagePreview" src="" alt="Room Preview">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <div id="furnitureList"></div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const roomImagePreview = document.getElementById('roomImagePreview');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const furnitureList = document.getElementById('furnitureList');
+    let uploadedImagePath = '';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      const res = await fetch('/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      uploadedImagePath = data.imagePath;
+      roomImagePreview.src = data.imagePath;
+      furnitureList.innerHTML = '<h3>Furniture Options (within budget):</h3>';
+
+      data.items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.textContent = `${item.name} - ₹${item.price}`;
+        btn.onclick = () => addFurniture(item.image);
+        furnitureList.appendChild(btn);
+      });
+    });
+
+    function addFurniture(imagePath) {
+      const img = new Image();
+      img.src = imagePath;
+      img.onload = () => {
+        canvas.width = roomImagePreview.width;
+        canvas.height = roomImagePreview.height;
+        ctx.drawImage(roomImagePreview, 0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 50, 150, 200, 200); // Overlay position & size
+      };
+    }
+  </script>
+</body>
+</html>

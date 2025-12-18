@@ -1,0 +1,6 @@
+[
+  {"name": "Modern Sofa", "price": 7000, "image": "furniture/sofa.png"},
+  {"name": "Coffee Table", "price": 4000, "image": "furniture/table.png"},
+  {"name": "Study Chair", "price": 3000, "image": "furniture/chair.png"},
+  {"name": "Floor Lamp", "price": 2000, "image": "furniture/lamp.png"}
+]

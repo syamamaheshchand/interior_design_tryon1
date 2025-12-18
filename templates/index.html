@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Interior Design Try-On</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🪑 AI-Powered Interior Design Try-On</h1>
+
+    <!-- Upload and budget -->
+    <form id="uploadForm" enctype="multipart/form-data">
+        <label>Upload Room Image:</label>
+        <input type="file" name="roomImage" required><br>
+        <label>Enter Budget (₹):</label>
+        <input type="number" name="budget" required><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Room preview + canvas -->
+    <div id="preview">
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <!-- Furniture selection -->
+    <div id="furnitureList"></div>
+
+    <!-- Chatbot -->
+    <div id="chatContainer">
+        <div id="chatBox"></div>
+        <input type="text" id="userMessage" placeholder="Ask me about style or budget...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
